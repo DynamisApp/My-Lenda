@@ -31,7 +31,7 @@ const exercises = [
 ]
 function App(){
   const [tab,setTab]=useState('Visão geral')
-  const [data,setData]=useState(()=>{try{return {...initial,...JSON.parse(localStorage.getItem('tp-demo')||'{}')}}catch{return initial}})
+  const [data,setData]=useState(()=>{try{const saved=JSON.parse(localStorage.getItem('tp-demo')||'{}');return {...initial,...saved,workouts:Array.isArray(saved.workouts)?saved.workouts:initial.workouts,notes:Array.isArray(saved.notes)?saved.notes:[],exams:Array.isArray(saved.exams)?saved.exams:[]}}catch{return initial}})
   const [modal,setModal]=useState('')
   const [note,setNote]=useState('')
   const [weight,setWeight]=useState(data.weight == null ? '' : String(data.weight))
