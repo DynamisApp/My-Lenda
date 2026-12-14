@@ -14,3 +14,17 @@
 .exercise-video{position:relative;width:100%;max-width:720px;aspect-ratio:16/9;margin:12px 0 16px;overflow:hidden;border-radius:14px;background:#101a18}
 .exercise-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .exercise-video-link{display:inline-flex;align-items:center;gap:8px;margin:12px 0 16px;text-decoration:none}
+
+
+/* IAC reference card */
+.iac-card{position:relative}
+.iac-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:13px}
+.iac-reference{font-size:9px;font-weight:700;white-space:nowrap;padding:5px 7px;border-radius:7px;background:#f0f2ef;color:#647168}
+.iac-card.iac-ideal{border-color:#9ac9a7}
+.iac-card.iac-ideal .iac-reference,.iac-card.iac-ideal .iac-status{background:#e8f5eb;color:#24733b}
+.iac-card.iac-high{border-color:#e3a2a2}
+.iac-card.iac-high .iac-reference,.iac-card.iac-high .iac-status{background:#fbeaea;color:#b42323}
+.iac-card.iac-low{border-color:#e6cf83}
+.iac-card.iac-low .iac-reference,.iac-card.iac-low .iac-status{background:#fff5d9;color:#8a6810}
+.iac-card.iac-unknown .iac-reference,.iac-card.iac-unknown .iac-status{background:#f0f2ef;color:#647168}
+.iac-status{display:inline-block;width:fit-content;margin-top:8px;padding:4px 7px;border-radius:6px;font-size:8px;font-weight:700}
