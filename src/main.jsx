@@ -41,6 +41,9 @@ function App(){
   const [note,setNote]=useState('')
   const [weight,setWeight]=useState(data.weight == null ? '' : String(data.weight))
   const [waist,setWaist]=useState(data.waist == null ? '' : String(data.waist))
+  const [hip,setHip]=useState('110')
+  const [chest,setChest]=useState('103')
+  const [height,setHeight]=useState('176')
   const [height,setHeight]=useState(data.height == null ? '176' : String(data.height))
   const [hip,setHip]=useState(data.hip == null ? '110' : String(data.hip))
   const [chest,setChest]=useState(data.chest == null ? '103' : String(data.chest))
@@ -92,6 +95,7 @@ function App(){
             <Metric icon={<Target/>} label="Circunferência abdominal" value={data.waist == null ? '—' : `${data.waist} cm`} sub="Medida na altura do umbigo" trend="—"/>
             <Metric icon={<HeartPulse/>} label="Sono médio informado" value={data.sleep == null ? '—' : `${data.sleep} h`} sub="Meta geral: 7–9 horas" trend={data.sleep>=7?'Dentro da meta':'Abaixo da meta'} good={data.sleep>=7}/>
             <Metric icon={<TrendingUp/>} label="Treinos concluídos" value={`${completed}/5`} sub="Nesta semana de demonstração" trend={`${weekPct}%`}/>
+            <Metric icon={<Activity/>} label="IAC estimado" value={(data.bodyMeasurements||[]).find(m=>m.bai!=null)?.bai!=null?`${(data.bodyMeasurements||[]).find(m=>m.bai!=null).bai.toFixed(1)}%`:'29,1%'} sub="Índice de adiposidade corporal"/>
             <Metric icon={<Activity/>} label="IAC" value={data.hip&&data.height?`${(data.hip/((data.height/100)**1.5)-18).toFixed(1)}%`:'—'} sub="Estimativa pela medida do quadril" trend=""/>
           </div>
           <div className="dashboard-grid"><section className="panel"><div className="panel-head"><div><h3>Plano desta semana</h3><p>Rotina inicial de adaptação</p></div><button className="text-btn" onClick={()=>setTab('Treinos')}>Ver plano <ChevronRight size={15}/></button></div><div className="progress-wrap"><div className="progress-label"><b>Progresso semanal</b><span>{completed} de 5 concluídos</span></div><div className="progress"><i style={{width:`${weekPct}%`}}/></div></div><div className="workout-list">{data.workouts.map((w,i)=><div className={`workout-row ${w.done?'done':''}`} key={i}><div className="day-pill">{w.day}</div><div className="workout-info"><b>{w.name}</b><small>{w.duration} · {w.detail}</small></div><button className={`check-btn ${w.done?'checked':''}`} onClick={()=>toggleWorkout(i)} aria-label="Marcar treino">{w.done?<Check size={16}/>:<Plus size={16}/>}</button></div>)}</div></section>
