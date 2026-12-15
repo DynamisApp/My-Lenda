@@ -27,6 +27,29 @@
         }
       });
     </script>
+    <script>
+      (function () {
+        function showLoadError(title, detail) {
+          if (window.__THEOPAI_STARTED__) return;
+          var root = document.getElementById('root');
+          if (!root) return;
+          root.innerHTML = '<div style="min-height:100vh;display:grid;place-items:center;background:#101a18;color:#fff;font:14px Arial;padding:24px"><div style="max-width:620px;background:#fff;color:#24352d;border-radius:14px;padding:24px"><h2></h2><p>O aplicativo não conseguiu carregar o módulo principal.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere;color:#9b4e48"></pre><p>Envie esta tela para diagnóstico.</p></div></div>';
+          root.querySelector('h2').textContent = title;
+          root.querySelector('pre').textContent = detail;
+        }
+        window.addEventListener('DOMContentLoaded', function () {
+          var entry = document.querySelector('script[type="module"]');
+          if (entry) entry.addEventListener('error', function () {
+            showLoadError('Falha ao baixar o aplicativo', 'Arquivo: ' + entry.src + '\\nPágina: ' + location.href);
+          });
+          setTimeout(function () {
+            if (!window.__THEOPAI_STARTED__) {
+              showLoadError('O carregamento excedeu o tempo', 'O navegador não iniciou o JavaScript. Arquivo esperado: ' + (entry ? entry.src : 'script principal não encontrado') + '\\nPágina: ' + location.href);
+            }
+          }, 12000);
+        });
+      })();
+    </script>
     <script type="module" src="./src/main.jsx?v=20261214-3"></script>
   </body>
 </html>
