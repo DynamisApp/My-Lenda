@@ -149,4 +149,5 @@ function Metric({icon,label,value,sub,trend,good}){return <div className="metric
 function Field({label,value,set,type='text'}){return <label className="field"><span>{label}</span><input type={type} value={value} onChange={e=>set(e.target.value)} min="0" step="any"/></label>}
 
 class AppErrorBoundary extends React.Component{constructor(props){super(props);this.state={error:null}}static getDerivedStateFromError(error){return {error}}componentDidCatch(error,info){console.error('Falha ao renderizar Theo&Pai',error,info)}render(){if(this.state.error)return <div className="auth-shell"><div className="auth-card"><h1>Não foi possível abrir o aplicativo</h1><p>Ocorreu um erro ao montar a tela. Atualize a página; se persistir, envie esta mensagem:</p><pre>{String(this.state.error?.message||this.state.error)}</pre><button className="primary-btn" onClick={()=>location.reload()}>Recarregar</button></div></div>;return this.props.children}}
+window.__THEOPAI_STARTED__ = true;
 createRoot(document.getElementById('root')).render(<AppErrorBoundary><App/></AppErrorBoundary>);
