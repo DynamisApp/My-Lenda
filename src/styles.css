@@ -31,4 +31,4 @@
 
 
 /* Acompanhamento infantil */
-.field textarea{width:100%;min-height:84px;resize:vertical;border:1px solid #dfe5df;border-radius:8px;padding:11px;background:#fff;color:#25362d;outline:none;font:12px inherit;line-height:1.5}.field textarea:focus{border-color:#b79a5c;box-shadow:0 0 0 3px #b79a5c20}.helper-text{font-size:10px;line-height:1.65;color:#728077;margin-top:12px}.child-growth-panel .metrics{margin-top:12px}.child-growth-panel .metric-card{min-width:0}
+.field textarea{width:100%;min-height:84px;resize:vertical;border:1px solid #dfe5df;border-radius:8px;padding:11px;background:#fff;color:#25362d;outline:none;font:inherit;font-size:12px;line-height:1.5}.field textarea:focus{border-color:#b79a5c;box-shadow:0 0 0 3px #b79a5c20}.helper-text{font-size:10px;line-height:1.65;color:#728077;margin-top:12px}.child-growth-panel .metrics{margin-top:12px}.child-growth-panel .metric-card{min-width:0}
